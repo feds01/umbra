@@ -28,7 +28,7 @@ concurrency:
 
 env:
   # Keep in step with the version in the justfile's `book` recipe.
-  MDBOOK_VERSION: 0.4.40
+  MDBOOK_VERSION: 0.5.4
 
 jobs:
   build:

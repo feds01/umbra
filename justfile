@@ -354,7 +354,7 @@ publish-formula tap version:
     fi
     git ${header[@]+"${header[@]}"} push
 
-# Serve the user guide in docs, rebuilt on every change; needs mdBook 0.4.40
+# Serve the user guide in docs, rebuilt on every change; needs mdBook 0.5.4
 book:
     mdbook serve docs --open
 
