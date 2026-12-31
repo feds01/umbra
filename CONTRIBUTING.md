@@ -56,11 +56,12 @@ release, so that `go install` works.
 The `v<version>` tag starts the release workflow. It builds the archives for
 macOS and Linux, publishes the GitHub release with the release's section of the
 changelog as its notes and an attestation of each archive, has the Go module
-proxy fetch the version, and pushes the Homebrew formula to
+proxy fetch the version, and publishes the Homebrew formula to
 [feds01/homebrew-tap](https://github.com/feds01/homebrew-tap). A pre-release,
-such as `0.1.0-rc.1`, gets only the GitHub release. The formula is pushed with
-`HOMEBREW_TAP_TOKEN`, which expires: renew it before it does. A failed job can
-be re-run, and the formula is skipped when the tap already has it. If
+such as `0.1.0-rc.1`, gets only the GitHub release. The formula is published
+through a pull request, with `HOMEBREW_TAP_TOKEN`, which needs to write to the
+tap's contents and pull requests. It expires: renew it before it does. A failed
+job can be re-run, and the formula is skipped when the tap already has it. If
 `just release` pushed `v<version>` but not the command's tag, run
 `just release-command <version>` to finish it. A tag a Go
 module proxy has fetched is permanent, so a bad release is followed by the next

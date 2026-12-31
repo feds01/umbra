@@ -330,29 +330,10 @@ formula version checksums: (check-version version)
     end
     FORMULA
 
-# Commit the Homebrew formula, which `just formula` wrote to `tap`/Formula/umbra.rb, to the tap checked out at `tap`, and push it, with the token in TAP_TOKEN if that is set (run by the release workflow)
+# Commit the Homebrew formula, which `just formula` wrote to `tap`/Formula/umbra.rb, to the tap checked out at `tap`, through a pull request (run by the release workflow, with a token for the tap in GH_TOKEN)
 [no-cd]
 publish-formula tap version:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    cd "{{tap}}"
-    git config user.name "github-actions[bot]"
-    git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-    # A formula that the tap already has is skipped, so that the job can be re-run.
-    git add Formula/umbra.rb
-    if git diff --cached --quiet; then
-        echo "The tap already has umbra {{version}}"
-        exit 0
-    fi
-    git commit --message "umbra {{version}}"
-
-    # The token is given to the push alone, and isn't kept in the checkout.
-    header=()
-    if [ -n "${TAP_TOKEN:-}" ]; then
-        header=(-c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TAP_TOKEN" | base64 | tr -d '\n')")
-    fi
-    git ${header[@]+"${header[@]}"} push
+    "{{tap}}/publish.sh" umbra "{{version}}"
 
 # Serve the user guide in docs, rebuilt on every change; needs mdBook 0.5.4
 book:
