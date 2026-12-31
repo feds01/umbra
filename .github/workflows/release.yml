@@ -75,8 +75,8 @@ jobs:
         with:
           persist-credentials: false
           path: umbra
-      # The tap, which the formula is pushed to. It is public, and the token that
-      # can push to it is kept out of the checkout.
+      # The tap, which the formula is published to. It is public, and the token that
+      # can write to it is kept out of the checkout.
       - name: Checkout the tap
         uses: actions/checkout@v7
         with:
@@ -94,7 +94,7 @@ jobs:
           gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --pattern checksums.txt
           just --justfile umbra/justfile formula "$version" checksums.txt > tap/Formula/umbra.rb
       # The token is in this step alone.
-      - name: Commit and push the formula
+      - name: Publish the formula
         env:
-          TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          GH_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
         run: just --justfile umbra/justfile publish-formula tap "${GITHUB_REF_NAME#v}"
