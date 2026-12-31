@@ -33,7 +33,7 @@ See [AGENTS.md](AGENTS.md) for the architecture and conventions.
 
 The user guide is an [mdBook](https://rust-lang.github.io/mdBook/) in
 [docs](docs/introduction.md). `just book` serves it, rebuilt on every change; it
-needs mdBook 0.4.40, the version that CI builds it with. Every change to it on
+needs mdBook 0.5.4, the version that CI builds it with. Every change to it on
 `main` is published to [GitHub Pages](https://feds01.github.io/umbra/). When a
 change alters what users see, update the guide in the same change.
 
