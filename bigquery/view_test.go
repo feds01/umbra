@@ -103,6 +103,14 @@ func TestAViewKeepsRecordsTheirShapeAndRenamesWhatItMasks(t *testing.T) {
 	if want := []string{"id", "contact_domain", "properties", "places"}; strings.Join(view.Columns, ",") != strings.Join(want, ",") {
 		t.Errorf("columns are %v, want %v", view.Columns, want)
 	}
+
+	if !strings.HasPrefix(view.Query, "SELECT\n") || !strings.HasSuffix(view.SQL, "\nAS "+view.Query) {
+		t.Errorf("SQL doesn't create a view of the query %q", view.Query)
+	}
+
+	if !strings.HasPrefix(view.Description, "Masked view of the events table.") || !strings.Contains(view.SQL, "\nOPTIONS(description=\""+view.Description+"\")\n") {
+		t.Errorf("SQL doesn't describe the view as %q", view.Description)
+	}
 }
 
 func TestAViewShowsNothingItWasNotToldTo(t *testing.T) {
@@ -156,6 +164,10 @@ func TestAViewWithNothingToShowIsDropped(t *testing.T) {
 
 	if want := "DROP VIEW IF EXISTS `project.masked.events`"; view.SQL != want || len(view.Columns) != 0 {
 		t.Errorf("got %q, %v", view.SQL, view.Columns)
+	}
+
+	if view.Query != "" || view.Description != "" {
+		t.Errorf("a dropped view has the query %q and the description %q", view.Query, view.Description)
 	}
 }
 
