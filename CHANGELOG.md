@@ -3,6 +3,14 @@
 What changed for umbra's users in each release. The release workflow uses a
 release's section as its notes on GitHub.
 
+## [0.3.0] - 2027-01-01
+
+[Changes since v0.2.0](https://github.com/feds01/umbra/compare/v0.2.0...v0.3.0)
+
+### Features
+
+- **bigquery:** give a view's query and description beside its SQL ([#27](https://github.com/feds01/umbra/pull/27))
+
 ## [0.2.0] - 2026-11-27
 
 [Changes since v0.1.0](https://github.com/feds01/umbra/compare/v0.1.0...v0.2.0)
