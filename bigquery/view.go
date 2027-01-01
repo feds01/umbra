@@ -62,6 +62,11 @@ type View struct {
 	SQL string
 	// Columns are the view's columns, and empty when SQL drops it.
 	Columns []string
+	// Query is the query the view runs, and empty when SQL drops it. With Description, it
+	// tells whether a view that BigQuery holds is still the one SQL creates.
+	Query string
+	// Description is the view's description, and empty when SQL drops it.
+	Description string
 }
 
 // View returns the masked view of source, named after it. Each field shows what the
@@ -96,7 +101,7 @@ func (v Views) View(table umbra.Table, source Source, fields []Field) (View, err
 		return View{}, fmt.Errorf("%s: the description is %d characters, over BigQuery's limit of %d", source.Table, length, maxViewDescription)
 	}
 
-	view := View{Columns: make([]string, len(columns))}
+	view := View{Columns: make([]string, len(columns)), Description: description}
 
 	definitions := make([]string, len(columns))
 	selected := make([]string, len(columns))
@@ -111,12 +116,16 @@ func (v Views) View(table umbra.Table, source Source, fields []Field) (View, err
 		selected[index] = "  " + column.selected()
 	}
 
-	view.SQL = fmt.Sprintf("CREATE OR REPLACE VIEW %s (\n%s\n)\nOPTIONS(description=%s)\nAS SELECT\n%s\nFROM %s",
-		name,
-		strings.Join(definitions, ",\n"),
-		stringLiteral(description),
+	view.Query = fmt.Sprintf("SELECT\n%s\nFROM %s",
 		strings.Join(selected, ",\n"),
 		quote(v.Project+"."+source.Dataset+"."+source.Table),
+	)
+
+	view.SQL = fmt.Sprintf("CREATE OR REPLACE VIEW %s (\n%s\n)\nOPTIONS(description=%s)\nAS %s",
+		name,
+		strings.Join(definitions, ",\n"),
+		stringLiteral(view.Description),
+		view.Query,
 	)
 
 	return view, nil

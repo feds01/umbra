@@ -15,6 +15,10 @@ view, err := views.View(table, bigquery.Source{Dataset: "events", Table: "events
 // view.SQL creates or replaces the view, and view.Columns are its columns
 ```
 
+To skip a view that hasn't changed, compare `view.Query` and `view.Description` with the
+query and the description BigQuery holds for it. Both are empty when `view.SQL` drops the
+view.
+
 Each field shows what the table's class for its dotted path allows. A field the table
 doesn't classify, or whose type its class doesn't fit, is hidden. A record keeps its
 shape with only the fields it may show, and a repeated record is rebuilt element by
